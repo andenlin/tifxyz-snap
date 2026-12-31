@@ -18,6 +18,10 @@ dependencies = [
     "fsspec>=2024.2.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/nomadanden/tifxyz-snap"
+Repository = "https://github.com/nomadanden/tifxyz-snap"
+
 [project.scripts]
 tifxyz-snap = "tifxyz_snap.cli:main"
 
