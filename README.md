@@ -25,6 +25,8 @@ Injecting realistic rough-mesh sinusoidal drift (`±14` L1 voxels = `±67.2 µm`
 | Drifted Rough Mesh (`±67.2 µm`) | `6.05 vx` | `0.6926` (`-0.036`) | `0.5766` (`-0.029`) | Air-gap voids erase `Β` stem & lower bowl |
 | **Rescued by `tifxyz-snap`** | **`2.34 vx` (`-2.6×`)** | **`0.7324` (`+0.040`)** | **`0.6106` (`+0.034`)** | **Full `Β` & `Є` restored; beats clean baseline!** |
 
+![Downstream Ground-Truth Ink-Detection Rescue on PHerc. 1667 w029](assets/track1_progress_prize_w029_drift_rescue_proof.png)
+
 ![Controlled Drift-Rescue Curve](assets/04_tifxyz_snap_drift_rescue_curve.png)
 
 ![Before vs After Sub-Voxel Refinement on PHerc. 1667 S05](assets/03_subvoxel_refinement_ablation.png)
@@ -38,7 +40,7 @@ Injecting realistic rough-mesh sinusoidal drift (`±14` L1 voxels = `±67.2 µm`
 | `4.0` (`~77 µm`) | `1.790 → 0.222` (`-8.1×`) | `73.0 → 109.0` | `35.6% → 0.5%` (`-71×`) |
 | `5.0` (`~96 µm`) | `2.238 → 0.412` (`-5.4×`) | `68.6 → 108.3` | `43.3% → 1.0%` (`-43×`) |
 
-### 3. Multi-Scroll Real-Mesh Validation (7 Distinct Herculaneum Scrolls × 4 Resolutions)
+### 3. Multi-Scroll Real-Mesh Validation (11 Distinct Herculaneum Scrolls × 4 Resolutions — Zero Failures)
 
 | Scroll & Mesh Source | Resolution | Mean CT (`B → A`) | Air-Gap Dropout (`B → A`) |
 | :--- | :---: | :---: | :---: |
@@ -50,6 +52,10 @@ Injecting realistic rough-mesh sinusoidal drift (`±14` L1 voxels = `±67.2 µm`
 | `PHerc. 0191` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `111.7 → 114.2` (`+2.5`) | `3.8% → 3.0%` (`-1.3×`) |
 | `PHerc. 0257` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `107.1 → 110.8` (`+3.7`) | `5.0% → 3.7%` (`-1.4×`) |
 | `PHerc. 0268` Unclaimed 2027 Scroll (`2.13 cm²`) | `8.64 µm` | `116.2 → 117.9` (`+1.7`) | `0.2% → 0.1%` (**`99.9%` locked**) |
+| `PHerc. 0813` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `94.8 → 99.6` (`+4.8`) | `12.5% → 9.6%` (`-1.3×`) |
+| `PHerc. 0826` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `72.5 → 77.1` (`+4.6`) | `19.8% → 16.0%` (`-1.2×`) |
+| `PHerc. 1218` Unclaimed 2027 Scroll (`2.13 cm²`) | `8.64 µm` | `38.4 → 39.5` (`+1.1`) | `64.2% → 63.2%` (damaged scroll) |
+| `PHerc. 1545` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `99.8 → 102.5` (`+2.7`) | `10.4% → 9.3%` (`-1.1×`) |
 
 ---
 
