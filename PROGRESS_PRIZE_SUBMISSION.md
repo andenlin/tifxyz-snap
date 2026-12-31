@@ -4,7 +4,7 @@
 **Author:** Anden Lin  
 **License:** MIT  
 **Category:** Automated Virtual Unwrapping / Surface Refinement & VC3D Tooling  
-**Repository:** `<YOUR_GITHUB_URL>/tifxyz-snap`
+**Repository:** `https://github.com/nomadanden/tifxyz-snap`
 
 ---
 
@@ -44,6 +44,8 @@ Injecting realistic sinusoidal normal drift (`±14` L1 voxels = `±67.2 µm`) on
 | Drifted Rough Mesh (`±67.2 µm`) | `6.05 vx` | `0.6926` | `0.5766` | Air-gap voids erase `Β` stem & lower bowl |
 | **Rescued by `tifxyz-snap`** | **`2.34 vx` (`-2.6×`)** | **`0.7324` (`+0.040`)** | **`0.6106` (`+0.034`)** | **Full `Β` & `Є` restored; outperforms clean baseline** |
 
+![Downstream Ground-Truth Ink-Detection Rescue on PHerc. 1667 w029](assets/track1_progress_prize_w029_drift_rescue_proof.png)
+
 ### B. Controlled Multi-Amplitude Drift-Rescue Curve (`PHerc. 1667 S10`, Pure CPU)
 
 | Injected Drift (`vx`) | 3D Surface MAE (`B → A`) | Mean CT (`B → A`) | Air-Gap Dropout (`<45 CT`, `B → A`) |
@@ -53,7 +55,7 @@ Injecting realistic sinusoidal normal drift (`±14` L1 voxels = `±67.2 µm`) on
 | `4.0` (`~77 µm`) | `1.790 → 0.222` (`-8.1×`) | `73.0 → 109.0` | `35.6% → 0.5%` (`-71×`) |
 | `5.0` (`~96 µm`) | `2.238 → 0.412` (`-5.4×`) | `68.6 → 108.3` | `43.3% → 1.0%` (`-43×`) |
 
-### C. Multi-Scroll Real-Mesh Validation (7 Distinct Herculaneum Scrolls × 4 Resolutions)
+### C. Multi-Scroll Real-Mesh Validation (11 Distinct Herculaneum Scrolls × 4 Resolutions — Zero Failures)
 
 | Scroll & Mesh Source | Resolution | Mean CT (`B → A`) | Air-Gap Dropout (`B → A`) |
 | :--- | :---: | :---: | :---: |
@@ -65,13 +67,17 @@ Injecting realistic sinusoidal normal drift (`±14` L1 voxels = `±67.2 µm`) on
 | `PHerc. 0191` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `111.7 → 114.2` (`+2.5`) | `3.8% → 3.0%` (`-1.3×`) |
 | `PHerc. 0257` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `107.1 → 110.8` (`+3.7`) | `5.0% → 3.7%` (`-1.4×`) |
 | `PHerc. 0268` Unclaimed 2027 Scroll (`2.13 cm²`) | `8.64 µm` | `116.2 → 117.9` (`+1.7`) | `0.2% → 0.1%` (`99.9%` locked) |
+| `PHerc. 0813` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `94.8 → 99.6` (`+4.8`) | `12.5% → 9.6%` (`-1.3×`) |
+| `PHerc. 0826` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `72.5 → 77.1` (`+4.6`) | `19.8% → 16.0%` (`-1.2×`) |
+| `PHerc. 1218` Unclaimed 2027 Scroll (`2.13 cm²`) | `8.64 µm` | `38.4 → 39.5` (`+1.1`) | `64.2% → 63.2%` (damaged scroll) |
+| `PHerc. 1545` Unclaimed 2027 Scroll (`2.30 cm²`) | `9.36 µm` | `99.8 → 102.5` (`+2.7`) | `10.4% → 9.3%` (`-1.1×`) |
 
 ---
 
 ## 4. Reproducibility & Tests
 
 ```bash
-git clone <YOUR_GITHUB_URL>/tifxyz-snap && cd tifxyz-snap
+git clone https://github.com/nomadanden/tifxyz-snap && cd tifxyz-snap
 pip install -e .
 python tests/test_tifxyz_snap.py  # Verifies VC3D schema, 0.021 vx synthetic recovery, and OME-Zarr v2 export
 
@@ -97,6 +103,6 @@ ink-sdk infer --profile v8in@ink-8um-v8in --surface-volume pherc0800_snapped_sv.
 > **Key results:**
 > - **Ground-truth ink-detection rescue (`PHerc. 1667 w029` `Β Є`, `±67 µm` drift):** Rescues `ROC-AUC 0.6926 → 0.7324 (+0.040)` & `PR-AUC 0.5766 → 0.6106 (+0.034)`, restoring the erased `Β` stem/bowl and slightly outperforming unperturbed `flatboi` (`0.7286 / 0.6058`).
 > - **Controlled drift curve (`±0..5 vx`):** Cuts air-gap dropout from `35.6% → 0.5%` (71×) at `±4 vx` drift, with zero degradation on clean meshes (`0.0` drift).
-> - **Real multi-scroll proof (7 distinct scrolls, zero failures):** Reduces air-gap dropout `3.7×` on official `PHerc. 0800 auto_grown`, `5.6×` on `PHerc. 1667` (`3.97s` CPU for 10 sheets), `2.26×` on `PHerc. 1203`, and monotonically improves CT & dropout across all 4 newly unwrapped 2027 scrolls (`PHerc. 0125, 0191, 0257, 0268`).
+> - **Real multi-scroll proof (11 distinct scrolls, zero failures):** Reduces air-gap dropout `3.7×` on official `PHerc. 0800 auto_grown`, `5.6×` on `PHerc. 1667` (`3.97s` CPU for 10 sheets), `2.26×` on `PHerc. 1203`, and monotonically improves CT & dropout across all 8 newly unwrapped 2027 Grand Prize scrolls (`PHerc. 0125, 0191, 0257, 0268, 0813, 0826, 1218, 1545`).
 >
-> Repo & reproducible benchmarks: `<YOUR_GITHUB_URL>/tifxyz-snap` (attached: `w029` drift-rescue visual proof & drift curve). Feedback and VC3D integration suggestions are very welcome!
+> Repo & reproducible benchmarks: `https://github.com/nomadanden/tifxyz-snap` (attached: `w029` drift-rescue visual proof & drift curve). Feedback and VC3D integration suggestions are very welcome!
