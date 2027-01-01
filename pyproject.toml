@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tifxyz-snap"
-version = "0.2.0"
-description = "Pure-CPU elastic sub-voxel surface refinement & trilinear surface-volume extraction for Vesuvius Challenge VC3D .tifxyz meshes"
+version = "0.3.0"
+description = "Pure-CPU elastic sub-voxel surface refinement, cross-scan 3D registration + Sheet-Identity Lock, and ink-sdk OME-Zarr export for Vesuvius Challenge VC3D .tifxyz meshes (Zarr v2/v3 + vc-delta3d)"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
@@ -17,6 +17,9 @@ dependencies = [
     "s3fs>=2024.2.0",
     "fsspec>=2024.2.0",
 ]
+
+[project.optional-dependencies]
+delta3d = ["vc-delta3d[zarr]>=0.3.0"]
 
 [project.urls]
 Homepage = "https://github.com/nomadanden/tifxyz-snap"

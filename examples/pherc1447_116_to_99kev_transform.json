@@ -1,0 +1,61 @@
+{
+  "format": "tifxyz-snap-transform-v1",
+  "scroll": "PHerc. 1447",
+  "source_volume": "s3://vesuvius-challenge-open-data/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr",
+  "target_volume": "s3://vesuvius-challenge-open-data/PHerc1447/volumes/20261223111419-8.139um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "source_um": 8.64,
+  "target_um": 8.139,
+  "src_shape_l0": [
+    24297,
+    8343,
+    8343
+  ],
+  "tgt_shape_l0": [
+    23878,
+    8732,
+    8732
+  ],
+  "z_flip": 1,
+  "params": [
+    180.64663,
+    0.11619,
+    0.10868,
+    -164.34194,
+    386.42489,
+    147.33298,
+    1.062264
+  ],
+  "param_names": [
+    "yaw_deg",
+    "pitch_deg",
+    "roll_deg",
+    "tz_l0",
+    "ty_l0",
+    "tx_l0",
+    "scale"
+  ],
+  "A": [
+    [
+      1.0622599048122536,
+      -0.0020149223187595263,
+      0.002154161626116305
+    ],
+    [
+      -0.002039109068818219,
+      -1.0621943935737648,
+      0.011988243852520872
+    ],
+    [
+      0.002131280945237067,
+      -0.011992332738521138,
+      -1.0621941664747652
+    ]
+  ],
+  "t": [
+    -1130.7872303823024,
+    9158.13196008471,
+    8968.410094905012
+  ],
+  "silhouette_dice": 0.9432,
+  "highpass_pearson_r": 0.7426
+}
