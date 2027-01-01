@@ -7,7 +7,9 @@
 - **Cross-Scan 3D Registration (`tifxyz-snap register`)**: pure-CPU 360° × `z_flip` binary scroll silhouette 3D FFT global search + bounded 7-DOF Powell refinement on high-pass-filtered interior wraps (`scale` physically bounded by `source_um / target_um`).
 - **Cross-Scan Mesh Transfer + Sheet-Identity Lock (`tifxyz-snap transfer`)**: transfers existing `.tifxyz` meshes from an older scan onto a brand-new re-scan without re-segmenting, correlates source papyrus surface CT across the target normal slab so it **never jumps to a neighboring wrap**, and runs multi-pass elastic `tifxyz-snap` refinement.
 - **Boundary-Safe 3D Surface Normals**: nearest-valid fill (`distance_transform_edt`) prevents `-1.0` sentinel holes from corrupting edge normals.
-- **Bundled Ready-to-Use Transform**: [`examples/pherc1447_116_to_99kev_transform.json`](examples/pherc1447_116_to_99kev_transform.json) (`PHerc. 1447` `2025-05 116 keV → 2026-12 99 keV`, `Silhouette Dice = 0.9432`, `High-Pass Wrap Pearson r = 0.7426`, scale error `0.066%`).
+- **Bundled Ready-to-Use Transform & Meshes**:
+  - Transform JSON: [`examples/pherc1447_116_to_99kev_transform.json`](examples/pherc1447_116_to_99kev_transform.json) (`PHerc. 1447` `2025-05 116 keV → 2026-12 99 keV`, `Silhouette Dice = 0.9432`, `High-Pass Wrap Pearson r = 0.7426`, scale error `0.066%`).
+  - Pre-transferred VC3D Meshes: [`examples/pherc1447_14meshes_on_99keV_tifxyz.zip`](examples/pherc1447_14meshes_on_99keV_tifxyz.zip) (**14 full-extent `PHerc. 1447` meshes**, `367,795` valid 3D vertices on `2026-12-23 99 keV @ 8.139 µm`).
 
 ---
 
@@ -19,7 +21,8 @@
 | `slim-flatboi` | 2D isometric flattening (SLIM) | `flatboi` minimizes 2D UV stretch; `tifxyz-snap` fixes 3D normal drift against raw CT/Lasagna |
 | `tifxyz-repair` / `tifxyz-doctor` | Geometric bbox & hole repair | Pure geometry repair; `tifxyz-snap` uses volumetric CT + Lasagna phase energy |
 | `Surfnet` | Neural local surface snapping | `tifxyz-snap` requires **zero GPU and zero neural weights** (pure NumPy/SciPy CPU) |
-| **New Synchrotron Re-Scans (`.vcd3d.zarr`)** | Higher-resolution / lower-energy scans (e.g. `99 keV @ 8.139 µm`) | `tifxyz-snap register` + `transfer` ports existing `.tifxyz` meshes across scans in minutes with **Sheet-Identity Lock** |
+| `HARMOS` (`vctomo-align`) | Sub-voxel same-energy `vctomo-pag1000` alignment (`0.11 vx`) | Complementary: `tifxyz-snap register/transfer` handles **arbitrary 360° × `z_flip` cross-energy / different-voxel-size re-scans** (`8.640 µm 116 keV → 8.139 µm 99 keV`) + **Sheet-Identity Lock** + local elastic snapping on pure CPU |
+| `Reader V5` (`--refine-tifxyz`) | Neural 3D ink detection + auto-focus (`8 GB GPU`) | `tifxyz-snap` runs **zero-GPU / zero-weights pure CPU** and pairs cleanly as a cross-scan `.vcd3d.zarr` pre-aligner |
 | `LimeGS/ink-sdk` | Multi-model ink inference | `--export-sv` writes **OME-Zarr v2 Groups (`sv.zarr/0` + `multiscales`) verified by `ink-sdk inspect` (`rc=0`)** |
 
 ---
@@ -37,6 +40,8 @@ Transferred official `2025-05 116 keV (8.640 µm)` `.tifxyz` meshes onto the bra
 | **`w062` (`2.90 cm²`)** | `116 keV` Std (`8.64 µm`) | ref | — | `3.1%` | `0.904` / `0.310` | `0.635` / `0.0077` |
 | **`w062` (`2.90 cm²`)** | **`99 keV` NEW (`8.139 µm`)** | **`r = 0.5060`** (`+2 vx`) | `94.1 → 111.9` | `17.7% → 8.5%` (**`-2.1×`**) | `0.872` / `0.268` | `0.600` / `0.0069` |
 | **11 `auto_grown` wraps** | **`99 keV` NEW (`8.139 µm`)** | **`r = 0.76 – 0.95`** (9 non-air) | Full-mesh L1 snapped | Zero wrap jumps | Confirmed blank (`RV4 gt65 = 0.0%`) | Confirmed blank |
+
+![PHerc. 1447 Cross-Scan 3D XY+XZ Overlay Lock (116 keV Red vs NEW 99 keV Cyan)](assets/07_pherc1447_3d_xy_xz_lock.png)
 
 ![1:1 Ancient Greek Letter Cross-Scan Proof on PHerc. 1447 w058 (116 keV vs NEW 99 keV)](assets/05_pherc1447_w058_99kev_cross_scan_zoom.png)
 
